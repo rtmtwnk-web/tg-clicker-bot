@@ -7,8 +7,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# База данных лежит в отдельном томе, чтобы переживать пересоздание контейнера
-ENV DATABASE_PATH=/data/clicker.db
-VOLUME /data
+# База данных живёт в /app/data — это постоянный том. Тот же каталог использует
+# хостинг Bothost, поэтому Dockerfile подходит и для него.
+ENV DATA_DIR=/app/data
+VOLUME /app/data
 
 CMD ["python", "bot.py"]

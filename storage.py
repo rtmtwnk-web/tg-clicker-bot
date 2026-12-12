@@ -46,6 +46,7 @@ class Storage:
         self._lock = asyncio.Lock()
 
     async def open(self) -> None:
+        self._path.parent.mkdir(parents=True, exist_ok=True)
         self._db = await aiosqlite.connect(str(self._path))
         await self._db.execute("PRAGMA journal_mode=WAL")
         await self._db.executescript(_SCHEMA)

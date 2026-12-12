@@ -35,6 +35,15 @@ async def test_get_or_create_and_persist(tmp_path):
     await storage2.close()
 
 
+async def test_creates_missing_directory(tmp_path):
+    """Хостинг передаёт путь внутри своего каталога данных — папку нужно создать."""
+    path = tmp_path / "data" / "clicker.db"
+    storage = Storage(path)
+    await storage.open()
+    assert path.exists()
+    await storage.close()
+
+
 async def test_profile_updates_username(tmp_path):
     storage = Storage(tmp_path / "db.sqlite")
     await storage.open()

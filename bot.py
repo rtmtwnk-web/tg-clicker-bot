@@ -62,6 +62,7 @@ async def run() -> None:
 
     storage = Storage(config.database_path)
     await storage.open()
+    log.info("База данных: %s", config.database_path.resolve())
 
     # Пока бот был выключен, автокликеры игроков продолжали «работать» — начисляем доход
     now = time.time()

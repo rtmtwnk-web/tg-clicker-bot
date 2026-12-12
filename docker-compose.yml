@@ -5,10 +5,8 @@ services:
     restart: unless-stopped
     env_file:
       - .env
-    environment:
-      DATABASE_PATH: /data/clicker.db
     volumes:
-      - clicker-data:/data
+      - clicker-data:/app/data
 
 volumes:
   clicker-data:
