@@ -1,0 +1,14 @@
+services:
+  clicker-bot:
+    build: .
+    container_name: tg-clicker-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /data/clicker.db
+    volumes:
+      - clicker-data:/data
+
+volumes:
+  clicker-data:

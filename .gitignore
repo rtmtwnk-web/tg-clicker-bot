@@ -1,0 +1,24 @@
+# Секреты
+.env
+
+# База данных
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
